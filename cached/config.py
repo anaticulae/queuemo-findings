@@ -14,7 +14,7 @@ import configos
 import utilo
 
 
-def root() -> str:
+def root(create: bool = True) -> str:
     try:
         path = configos.env(
             'DEV_CACHED_ROOT',
@@ -24,8 +24,9 @@ def root() -> str:
         # TODO: REMOVE LATER OR CHANGE?
         utilo.error('require global env `DEV_CACHED_ROOT`')
         sys.exit(utilo.FAILURE)
-    try:
-        os.makedirs(path, exist_ok=True)
-    except PermissionError:
-        utilo.exitx(f'PermissonError: could not create {path}')
+    if create:
+        try:
+            os.makedirs(path, exist_ok=True)
+        except PermissionError:
+            utilo.exitx(f'PermissonError: could not create {path}')
     return path
