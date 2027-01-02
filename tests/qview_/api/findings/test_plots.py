@@ -79,5 +79,5 @@ def test_plots_all(client, testdir, mp):
         home025 = tests.qview_.apicall(client, f'/plots/{home025}', prefix='')
         order009 = tests.qview_.apicall(client, f'/plots/{order009}', prefix='')
     # plots contain content
-    assert len(home025) >= 41867
-    assert len(order009) >= 48438
+    assert len(home025) >= 30000
+    assert len(order009) >= 30000

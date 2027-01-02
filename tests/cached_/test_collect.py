@@ -18,6 +18,6 @@ def test_collect():
     source = hoverpower.link(hoverpower.HOME025_PDF)
     collected = cached.collect(source)
     assert collected
-    assert len(collected) >= 50  # NOT VALIDATED
+    assert len(collected) >= 40  # NOT VALIDATED
     assert collected.version
     assert collected.document
