@@ -24,5 +24,8 @@ def root() -> str:
         # TODO: REMOVE LATER OR CHANGE?
         utilo.error('require global env `DEV_CACHED_ROOT`')
         sys.exit(utilo.FAILURE)
-    os.makedirs(path, exist_ok=True)
+    try:
+        os.makedirs(path, exist_ok=True)
+    except PermissionError:
+        utilo.exitx(f'PermissonError: could not create {path}')
     return path
